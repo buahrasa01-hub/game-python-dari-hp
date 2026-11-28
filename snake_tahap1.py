@@ -1,5 +1,5 @@
 """
-Bikin Game Python dari HP — Pygame (TAHAP 1: ular bergerak saja)
+Bikin Permainan Python dari HP — Pygame (TAHAP 1: ular bergerak saja)
 Tutorial YouTube #16 — repo: buahrasa01-hub/game-python-dari-hp
 
 Tahap 1: jendela + ular hijau yang bergerak dan bisa dibelokkan
@@ -24,13 +24,13 @@ WARNA_KEPALA = (110, 230, 130)
 WARNA_TEKS = (255, 255, 255)
 
 
-class Game:
+class Permainan:
     """Logika tahap 1: ular bergerak, tanpa buah dan tanpa skor."""
 
     def __init__(self):
-        self.reset()
+        self.mulai_ulang()
 
-    def reset(self):
+    def mulai_ulang(self):
         tengah = GRID // 2
         self.ular = [(tengah, tengah), (tengah - 1, tengah), (tengah - 2, tengah)]
         self.arah = (1, 0)
@@ -44,11 +44,11 @@ class Game:
         self.arah = (dx, dy)
         return True
 
-    def tabrak(self, pos):
-        x, y = pos
+    def tabrak(self, posisi):
+        x, y = posisi
         if x < 0 or x >= GRID or y < 0 or y >= GRID:
             return True
-        if pos in self.ular[:-1]:
+        if posisi in self.ular[:-1]:
             return True
         return False
 
@@ -64,7 +64,7 @@ class Game:
         self.ular.pop()
 
 
-ARAH_KEYBOARD = {
+ARAH_PAPAN_KETIK = {
     pygame.K_UP: (0, -1), pygame.K_w: (0, -1),
     pygame.K_DOWN: (0, 1), pygame.K_s: (0, 1),
     pygame.K_LEFT: (-1, 0), pygame.K_a: (-1, 0),
@@ -72,54 +72,54 @@ ARAH_KEYBOARD = {
 }
 
 
-def main():
+def utama():
     pygame.init()
     layar = pygame.display.set_mode((LEBAR, TINGGI))
     pygame.display.set_caption("Ular Pygame — Tahap 1")
-    font = pygame.font.Font(None, 28)
-    font_besar = pygame.font.Font(None, 40)
-    clock = pygame.time.Clock()
-    game = Game()
+    huruf = pygame.font.Font(None, 28)
+    huruf_besar = pygame.font.Font(None, 40)
+    jam = pygame.time.Clock()
+    permainan = Permainan()
 
-    maks_frame = int(os.environ.get("SNAKE_MAX_FRAMES", "0") or 0)
-    frame = 0
+    maks_bingkai = int(os.environ.get("SNAKE_MAX_FRAMES", "0") or 0)
+    bingkai = 0
 
-    jalan = True
-    while jalan:
-        for event in pygame.event.get():
-            if event.type == pygame.QUIT:
-                jalan = False
-            elif event.type == pygame.KEYDOWN:
-                if event.key == pygame.K_r and game.game_over:
-                    game.reset()
-                elif event.key in ARAH_KEYBOARD:
-                    game.ubah_arah(*ARAH_KEYBOARD[event.key])
+    berjalan = True
+    while berjalan:
+        for kejadian in pygame.event.get():
+            if kejadian.type == pygame.QUIT:
+                berjalan = False
+            elif kejadian.type == pygame.KEYDOWN:
+                if kejadian.key == pygame.K_r and permainan.game_over:
+                    permainan.mulai_ulang()
+                elif kejadian.key in ARAH_PAPAN_KETIK:
+                    permainan.ubah_arah(*ARAH_PAPAN_KETIK[kejadian.key])
 
-        game.langkah()
+        permainan.langkah()
 
         layar.fill(WARNA_LATAR)
-        for x, y in game.ular:
-            warna = WARNA_KEPALA if (x, y) == game.ular[0] else WARNA_ULAR
+        for x, y in permainan.ular:
+            warna = WARNA_KEPALA if (x, y) == permainan.ular[0] else WARNA_ULAR
             pygame.draw.rect(layar, warna,
                              (x * UKURAN_KOTAK, y * UKURAN_KOTAK,
                               UKURAN_KOTAK - 1, UKURAN_KOTAK - 1))
         pygame.draw.rect(layar, WARNA_PANEL, (0, ARENA, LEBAR, TINGGI - ARENA))
-        teks = font.render("Tahap 1: ular bergerak — panah / WASD", True, WARNA_TEKS)
+        teks = huruf.render("Tahap 1: ular bergerak — panah / WASD", True, WARNA_TEKS)
         layar.blit(teks, (20, 500))
-        if game.game_over:
-            teks = font_besar.render("GAME OVER", True, WARNA_TEKS)
+        if permainan.game_over:
+            teks = huruf_besar.render("GAME OVER", True, WARNA_TEKS)
             layar.blit(teks, teks.get_rect(center=(LEBAR // 2, 200)))
-            teks2 = font.render("Tekan R untuk main lagi", True, WARNA_TEKS)
+            teks2 = huruf.render("Tekan R untuk utama lagi", True, WARNA_TEKS)
             layar.blit(teks2, teks2.get_rect(center=(LEBAR // 2, 250)))
 
         pygame.display.flip()
-        clock.tick(10)
-        frame += 1
-        if maks_frame and frame >= maks_frame:
-            jalan = False
+        jam.tick(10)
+        bingkai += 1
+        if maks_bingkai and bingkai >= maks_bingkai:
+            berjalan = False
 
     pygame.quit()
 
 
 if __name__ == "__main__":
-    main()
+    utama()

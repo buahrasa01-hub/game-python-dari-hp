@@ -32,7 +32,7 @@ cd game-python-dari-hp
 Buka `snake_tahap1.py`. Isinya:
 - Jendela 480x640, arena 480x480 di atas, panel 160 px di bawah.
 - Ular hijau 3 kotak, mulai di tengah, bergerak ke kanan.
-- `clock.tick(10)` — game berjalan 10 langkah per detik.
+- `jam.tick(10)` — game berjalan 10 langkah per detik.
 - Tombol panah / WASD mengubah arah; arah berlawanan ditolak
   (ular tidak boleh langsung putar balik).
 - Tabrak dinding atau badan sendiri = game over; tekan **R** untuk ulang.
@@ -45,7 +45,7 @@ python3 snake_tahap1.py
 ## 2. Tahap 2 — tambah buah dan skor
 
 Buka `snake_tahap2.py`. Yang baru dibanding tahap 1:
-- Buah merah muncul di kotak kosong acak (`buah_baru()`).
+- Buah merah muncul di kotak kosong acak (`buat_buah()`).
 - Makan buah: skor +1, ular memanjang 1 kotak, buah muncul lagi.
 - Skor tampil di panel bawah.
 
@@ -62,7 +62,7 @@ Buka `snake.py`. Yang baru dibanding tahap 2:
   Inilah yang membuat game bisa dimainkan dengan jari di layar HP.
 - **Tombol "Main Lagi"** muncul di panel saat game over; bisa juga
   tekan **R** di keyboard.
-- **Kecepatan naik**: mulai `clock.tick(10)`, +1 tiap buah dimakan,
+- **Kecepatan naik**: mulai `jam.tick(10)`, +1 tiap buah dimakan,
   maksimal 18.
 - Pesan game over menampilkan skor akhir + "Tekan R atau ketuk Main Lagi".
 
@@ -85,14 +85,14 @@ python3 snake.py
 ## 5. Struktur kode (`snake.py`)
 
 - `class Game` — logika game, tanpa jendela. Method penting:
-  `langkah()`, `ubah_arah()`, `makan()`, `tabrak()`, `reset()`,
-  `buah_baru()`. Karena terpisah dari jendela, logika ini bisa diuji
+  `langkah()`, `ubah_arah()`, `makan()`, `tabrak()`, `mulai_ulang()`,
+  `buat_buah()`. Karena terpisah dari jendela, logika ini bisa diuji
   tanpa membuka game — lihat `test_snake.py`.
 - `tombol_panah()`, `tombol_main_lagi()` — posisi tombol sentuh.
 - `tangani_klik()`, `tangani_tombol()` — mengubah ketukan/tombol
   menjadi aksi game.
 - `main()` — loop utama Pygame: baca input, gerakkan ular, gambar
-  arena + ular + buah + panel, `clock.tick(game.kecepatan)`.
+  arena + ular + buah + panel, `jam.tick(permainan.kecepatan)`.
 
 ## 6. Menguji tanpa membuka jendela (opsional)
 

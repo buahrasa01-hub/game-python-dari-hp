@@ -52,15 +52,15 @@ python3 snake.py
 
 ## Struktur kode (`snake.py`)
 
-- **Class `Game`** — logika game murni Python, tanpa jendela: `langkah()`
+- **Class `Permainan`** — logika game murni Python, tanpa jendela: `langkah()`
   (gerak 1 kotak), `ubah_arah()` (tolak arah berlawanan), `makan()`
   (skor +1, ular memanjang), `tabrak()` (dinding / badan sendiri),
-  `reset()`. Sengaja dipisah supaya bisa diuji tanpa membuka jendela.
+  `mulai_ulang()`. Sengaja dipisah supaya bisa diuji tanpa membuka jendela.
 - **`main()`** — jendela Pygame 480x640: arena 480x480 di atas
   (grid 20 px, 24x24 kotak), panel kontrol 160 px di bawah.
 - **Tombol sentuh** — `tombol_panah()` dan `tombol_main_lagi()` mengembalikan
   `pygame.Rect`; ketukan dideteksi lewat `MOUSEBUTTONDOWN` (`tangani_klik()`).
-- **Kecepatan** — `clock.tick(10)` di awal, +1 tiap buah dimakan, maks 18.
+- **Kecepatan** — `jam.tick(10)` di awal, +1 tiap buah dimakan, maks 18.
 
 Jalankan pengujian headless:
 ```bash

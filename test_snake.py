@@ -9,7 +9,7 @@ Menguji:
   (3) tabrakan dinding -> game over
   (4) restart (R) -> skor 0 dan ular kembali ke posisi awal
   (5) arah berlawanan ditolak
-  (6) tombol sentuh (rect panah + Main Lagi) ada dan merespons klik sintetis
+  (6) tombol sentuh (kotak panah + Main Lagi) ada dan merespons klik sintetis
 Plus tambahan: tabrakan badan sendiri, dan kecepatan naik tiap buah (maks 18).
 """
 
@@ -20,7 +20,7 @@ os.environ.setdefault("SDL_AUDIODRIVER", "dummy")
 
 import pygame  # noqa: E402
 
-from snake import Game, tangani_klik, tangani_tombol, tombol_main_lagi, tombol_panah  # noqa: E402
+from snake import Permainan, tangani_klik, tangani_tombol, tombol_main_lagi, tombol_panah  # noqa: E402
 
 PASSED = []
 
@@ -35,7 +35,7 @@ def cek(nama, kondisi, detail=""):
 
 
 def test_1_bergerak():
-    g = Game(seed=1)
+    g = Permainan(seed=1)
     awal = g.ular[0]
     g.langkah()
     cek("(1) ular bergerak sesuai arah", g.ular[0] == (awal[0] + 1, awal[1]),
@@ -47,7 +47,7 @@ def test_1_bergerak():
 
 
 def test_2_makan():
-    g = Game(seed=1)
+    g = Permainan(seed=1)
     kepala = g.ular[0]
     g.buah = (kepala[0] + 1, kepala[1])  # letakkan buah tepat di depan
     panjang_awal = len(g.ular)
@@ -61,7 +61,7 @@ def test_2_makan():
 
 
 def test_3_tabrak_dinding():
-    g = Game(seed=1)
+    g = Permainan(seed=1)
     g.ular = [(23, 12), (22, 12), (21, 12)]  # kepala di tepi kanan
     g.arah = (1, 0)
     g.langkah()
@@ -70,7 +70,7 @@ def test_3_tabrak_dinding():
 
 
 def test_3b_tabrak_badan():
-    g = Game(seed=1)
+    g = Permainan(seed=1)
     # Ular melingkar: kepala di (12,12) bergerak ke bawah ke (12,13) yang
     # ditempati badan (bukan ekor) -> tabrakan.
     g.ular = [(12, 12), (12, 13), (13, 13), (13, 12)]
@@ -81,7 +81,7 @@ def test_3b_tabrak_badan():
 
 
 def test_4_restart():
-    g = Game(seed=1)
+    g = Permainan(seed=1)
     g.ular = [(23, 12), (22, 12), (21, 12)]
     g.arah = (1, 0)
     g.skor = 5
@@ -98,7 +98,7 @@ def test_4_restart():
 
 
 def test_5_arah_berlawanan_ditolak():
-    g = Game(seed=1)
+    g = Permainan(seed=1)
     hasil = g.ubah_arah(-1, 0)  # dari kanan langsung ke kiri
     cek("(5) arah berlawanan ditolak", hasil is False and g.arah == (1, 0),
         f"arah={g.arah}, hasil={hasil}")
@@ -111,25 +111,25 @@ def test_6_tombol_sentuh():
     cek("(6b) semua tombol panah di dalam panel bawah (y 480-640)",
         all(480 <= r.top and r.bottom <= 640 and 0 <= r.left and r.right <= 480
             for r in tombol.values()),
-        f"rect atas={tombol['atas']}")
-    g = Game(seed=1)
+        f"kotak atas={tombol['atas']}")
+    g = Permainan(seed=1)
     hasil = tangani_klik(tombol["atas"].center, g)  # ketuk tombol atas
     cek("(6c) ketuk tombol atas -> ular belok ke atas",
         hasil == "arah" and g.arah == (0, -1), f"arah={g.arah}, hasil={hasil}")
     # Tombol Main Lagi: hanya saat game over
     g.game_over = True
     g.skor = 7
-    rect = tombol_main_lagi()
+    kotak = tombol_main_lagi()
     cek("(6d) tombol Main Lagi ada & di panel bawah",
-        480 <= rect.top and rect.bottom <= 640, f"rect={rect}")
-    hasil = tangani_klik(rect.center, g)
+        480 <= kotak.top and kotak.bottom <= 640, f"kotak={kotak}")
+    hasil = tangani_klik(kotak.center, g)
     cek("(6e) ketuk Main Lagi -> restart (skor 0)",
         hasil == "main_lagi" and g.skor == 0 and g.game_over is False,
         f"skor={g.skor}, hasil={hasil}")
 
 
 def test_7_kecepatan():
-    g = Game(seed=1)
+    g = Permainan(seed=1)
     cek("(7) kecepatan awal 10", g.kecepatan == 10, f"kecepatan={g.kecepatan}")
     for _ in range(8):  # makan 8 buah
         kepala = g.ular[0]
