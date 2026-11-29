@@ -3,7 +3,7 @@
 Game ular (Snake) sederhana yang dibuat **dari HP**, untuk tutorial YouTube #16
 **"Bikin Game Python dari HP — Pygame"**.
 
-> 🎬 Video tutorial: (tautan video menyusul — akan diisi setelah video terbit)
+> 🎬 Video tutorial: https://youtu.be/IE65629bD4M
 >
 > Video ini dibuat dengan bantuan AI (Muse) dan kode diperiksa.
 
